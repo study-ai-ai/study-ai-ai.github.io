@@ -6510,5 +6510,20 @@ function revealAdvancedPracticeSolution(){const q=window.__advancedPracticeChall
 
 
 <script src="./notifications.js" defer></script>
+<script id="studyai-floating-reminder-cleanup">
+(function(){
+  function removeFloatingReminder(){
+    document.querySelectorAll('button,[role="button"],a').forEach(el=>{
+      const label=(el.innerText||el.textContent||'').replace(/[^a-z]/gi,'').toLowerCase();
+      if(label!=='studyreminders') return;
+      const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      const floating=s.position==='fixed'||(r.right>innerWidth*.65&&r.bottom>innerHeight*.65&&r.width<280&&r.height<100);
+      if(floating)el.remove();
+    });
+  }
+  const start=()=>{removeFloatingReminder();if(document.body)new MutationObserver(removeFloatingReminder).observe(document.body,{childList:true,subtree:true});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
