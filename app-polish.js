@@ -239,8 +239,8 @@
   function removeFloatingStudyReminder() {
     document.querySelectorAll('body *').forEach(el => {
       if (!el || el.id === 'saiNotificationSettings' || el.closest('#saiNotificationSettings')) return;
-      const text = (el.innerText || el.textContent || '').trim().replace(/\\s+/g, ' ');
-      if (!/^(📚\\s*)?study reminder(s)?(\\s*[•·|].*)?$/i.test(text)) return;
+      const text = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
+      if (!/^(📚\s*)?study reminder(s)?(\s*[•·|].*)?$/i.test(text)) return;
       const cs = getComputedStyle(el);
       if (cs.position !== 'fixed') return;
       if (el.querySelector('button, input, a, select, textarea')) return;
@@ -260,7 +260,8 @@
                   node.querySelector?.('.side .brand,.drawerBrand,.saiInstallLogo')) {
                 applyBranding();
               }
-              queueImages(node);\n              removeFloatingStudyReminder();
+              queueImages(node);
+              removeFloatingStudyReminder();
             }
           }
         }
