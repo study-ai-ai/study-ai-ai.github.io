@@ -1440,7 +1440,24 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function pairs(html){
   if(!html||/Notes aa rahe hain/.test(html))return[];
-  const d=new DOMParser().parseFromString('<body>'+html+'</body>','text/html'),out=[];
+  const d=new DOMParser().parseFromString('<body>'+html+'<style id="studyai-visual-and-header-fixes">
+.heroHome{position:relative;isolation:isolate;overflow:hidden}
+.heroHome>.top,.heroHome>.heroActions{position:relative;z-index:2}
+.heroHome>.top>div:first-child{max-width:min(72%,680px)}
+.heroStudyVisual{position:absolute;right:24px;top:8px;width:min(31%,285px);height:190px;z-index:1;pointer-events:none;opacity:.96;filter:drop-shadow(0 14px 22px #17104a22)}
+.heroStudyVisual svg{width:100%;height:100%;display:block}
+@media(max-width:900px){.heroHome>.top>div:first-child{max-width:72%}.heroStudyVisual{right:10px;top:26px;width:30%;height:150px;opacity:.88}}
+@media(max-width:600px){.heroHome>.top>div:first-child{max-width:100%;padding-right:0}.heroStudyVisual{position:relative;top:auto;right:auto;width:170px;height:118px;margin:4px 0 -2px auto;opacity:.95}.heroHome .heroActions{position:relative;z-index:2}}
+@media(max-width:390px){.heroStudyVisual{width:140px;height:98px}}
+/* Keep the More Pages control clear of the StudyAI brand in the open drawer. */
+.mpMenuLabel{left:116px!important}
+@media(max-width:380px){.mpMenuLabel{left:108px!important;padding:0 7px;font-size:9px}}
+/* Notification bell sits beside, not underneath, the fixed Search control. */
+.studyTopbar{position:relative!important}
+#saiNotifBell{position:absolute!important;right:60px!important;top:50%!important;transform:translateY(-50%)!important;z-index:140!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;min-width:40px!important;min-height:40px!important;background:linear-gradient(135deg,#fff,#f4f1ff)!important;border:1px solid #d9d4ff!important;border-radius:13px!important;color:#5145ce!important;box-shadow:0 6px 18px #5145ce25!important}
+@media(max-width:600px){#saiNotifBell{right:52px!important;min-width:36px!important;min-height:36px!important;padding:6px!important}}
+</style>
+</body>','text/html'),out=[];
   d.querySelectorAll('li').forEach(li=>{
     const b=li.firstElementChild;if(!b||b.tagName!=='B')return;
     const t=b.textContent.replace(/[\s:：=\-–]+$/,'').trim(),r=li.textContent.slice(b.textContent.length).replace(/^[\s:：=\-–]+/,'').replace(/\s+/g,' ').trim();
@@ -1523,6 +1540,30 @@ window.PLACEHOLDER_NOTE = PLACEHOLDER_NOTE;
 <section id="home" class="section active">
 <div class="heroHome" role="button" tabindex="0" aria-label="StudyAI animated welcome panel">
   <div class="top" style="margin-bottom:0"><div><h1>Study smarter with StudyAI ✨</h1><p>Your Classes 6–12 study companion — notes, NCERT resources, practice papers, quizzes and an AI tutor.</p></div><span class="pill" id="classPill">Class 10</span></div>
+  <div class="heroStudyVisual" aria-hidden="true">
+    <svg viewBox="0 0 300 210" role="img" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="studyGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8ac7"/><stop offset=".55" stop-color="#8d82ff"/><stop offset="1" stop-color="#55c8f5"/></linearGradient>
+        <linearGradient id="bookA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce7ff"/></linearGradient>
+      </defs>
+      <circle cx="218" cy="89" r="72" fill="#fff" opacity=".13"/>
+      <circle cx="218" cy="89" r="54" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 7"/>
+      <path d="M26 171h245" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48 146l50-9 8 29-51 9z" fill="#ffcb70"/><path d="M56 139l49-8 7 26-50 9z" fill="#fff"/>
+      <path d="M64 135l47-7 5 22-48 8z" fill="#c7c2ff"/>
+      <rect x="126" y="105" width="102" height="65" rx="9" fill="#17264d" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+      <rect x="133" y="112" width="88" height="49" rx="5" fill="url(#studyGlow)"/>
+      <path d="M117 171h120l-10 8h-100z" fill="#e8edff"/>
+      <path d="M148 144l13-13 12 9 17-19 15 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="188" cy="75" r="18" fill="#ffd3b5"/>
+      <path d="M170 74c0-17 11-27 24-25 12 2 18 11 16 23-6-4-11-9-14-15-5 9-14 15-26 17z" fill="#29345e"/>
+      <path d="M158 111c2-21 14-30 30-30 17 0 28 12 30 30l-13 12h-35z" fill="#fff"/>
+      <path d="M178 91l10 11 10-11" fill="none" stroke="#ff77b8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M245 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffe38b"/>
+      <path d="M88 47l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#a8f3ff"/>
+      <circle cx="260" cy="133" r="5" fill="#fff"/><circle cx="35" cy="104" r="4" fill="#fff"/>
+    </svg>
+  </div>
   <div class="heroActions">
     <button class="btn" onclick="location.hash='classes'">Choose Class</button>
     <button class="btn alt" onclick="location.hash='ncert'">Open NCERT</button>
