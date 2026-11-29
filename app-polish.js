@@ -109,38 +109,6 @@
     @media (max-width: 600px) {
       .heroActions .saiInstallEntry { min-width: 158px !important; min-height: 44px !important; padding: 10px 15px !important; font-size: 12px !important; }
     }
-
-    /* Keep the StudyAI wordmark visible beside the More Pages control. */
-    .studyTopbar { gap: 10px !important; min-width: 0 !important; }
-    .studyTopbar .brand, .studyTopbar .drawerBrand,
-    .studyTopbar [class*="brand"] { flex: 0 0 auto !important; min-width: max-content !important; }
-    .studyTopbar button, .studyTopbar a { flex-shrink: 0; }
-    .studyTopbar [class*="more"], .studyTopbar [id*="more"] { max-width: 42vw; }
-    /* Keep the notification bell above nearby header controls. */
-    #saiNotifBell {
-      position: relative !important; z-index: 1200 !important;
-      display: inline-flex !important; visibility: visible !important;
-      opacity: 1 !important; align-items: center !important; justify-content: center !important;
-      min-width: 42px !important; min-height: 42px !important;
-      border-radius: 14px !important; flex: 0 0 auto !important;
-      background: linear-gradient(135deg,#635bff,#ff4fa3) !important;
-      color: #fff !important; box-shadow: 0 7px 20px rgba(99,91,255,.24) !important;
-    }
-    #saiNotifBell b[hidden] { display: none !important; }
-    /* Make the install action clearer and more polished without changing its behavior. */
-    .heroActions .saiInstallEntry {
-      background: linear-gradient(110deg,#635bff 0%,#8b5cf6 48%,#ff4fa3 100%) !important;
-      color: #fff !important; font-weight: 800 !important; letter-spacing: .1px !important;
-      border: 1px solid rgba(255,255,255,.9) !important;
-      border-radius: 16px !important;
-      box-shadow: 0 10px 24px rgba(99,91,255,.28), inset 0 1px 0 rgba(255,255,255,.3) !important;
-    }
-    @media (max-width: 600px) {
-      .studyTopbar { gap: 7px !important; }
-      .studyTopbar [class*="more"], .studyTopbar [id*="more"] { max-width: 34vw; }
-      #saiNotifBell { min-width: 38px !important; min-height: 38px !important; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -235,19 +203,6 @@
     });
   }
 
-
-  function removeFloatingStudyReminder() {
-    document.querySelectorAll('body *').forEach(el => {
-      if (!el || el.id === 'saiNotificationSettings' || el.closest('#saiNotificationSettings')) return;
-      const text = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
-      if (!/^(📚\s*)?study reminder(s)?(\s*[•·|].*)?$/i.test(text)) return;
-      const cs = getComputedStyle(el);
-      if (cs.position !== 'fixed') return;
-      if (el.querySelector('button, input, a, select, textarea')) return;
-      el.remove();
-    });
-  }
-
   function start() {
     applyBranding();
     queueImages(document.documentElement);
@@ -261,7 +216,6 @@
                 applyBranding();
               }
               queueImages(node);
-              removeFloatingStudyReminder();
             }
           }
         }
