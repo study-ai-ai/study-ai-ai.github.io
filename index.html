@@ -1184,6 +1184,23 @@ body.dark #community .scSocialDock button:hover {background:linear-gradient(135d
 #notesBasicArea .lesson h3{margin-top:24px;padding-bottom:7px;border-bottom:1px solid #e9ecf5;color:#4035a0}#notesBasicArea .lesson h4{margin:19px 0 7px;color:#263b70}#notesBasicArea .lesson li{margin:6px 0;line-height:1.65}#notesBasicArea .lesson p{line-height:1.75}
 @media(max-width:600px){#notesBasicArea .lesson{padding:15px}#notesBasicArea .lesson table{font-size:12px}#notesBasicArea .lesson th,#notesBasicArea .lesson td{padding:7px}}
 </style>
+<style id="studyai-visual-and-header-fixes">
+.heroHome{position:relative;isolation:isolate;overflow:hidden}
+.heroHome>.top,.heroHome>.heroActions{position:relative;z-index:2}
+.heroHome>.top>div:first-child{max-width:min(72%,680px)}
+.heroStudyVisual{position:absolute;right:24px;top:8px;width:min(31%,285px);height:190px;z-index:1;pointer-events:none;opacity:.96;filter:drop-shadow(0 14px 22px #17104a22)}
+.heroStudyVisual svg{width:100%;height:100%;display:block}
+@media(max-width:900px){.heroHome>.top>div:first-child{max-width:72%}.heroStudyVisual{right:10px;top:26px;width:30%;height:150px;opacity:.88}}
+@media(max-width:600px){.heroHome>.top>div:first-child{max-width:100%;padding-right:0}.heroStudyVisual{position:relative;top:auto;right:auto;width:170px;height:118px;margin:4px 0 -2px auto;opacity:.95}.heroHome .heroActions{position:relative;z-index:2}}
+@media(max-width:390px){.heroStudyVisual{width:140px;height:98px}}
+/* Keep the More Pages control clear of the StudyAI brand in the open drawer. */
+.mpMenuLabel{left:170px!important}
+@media(max-width:380px){.mpMenuLabel{left:160px!important;padding:0 7px;font-size:9px}}
+/* Notification bell sits beside, not underneath, the fixed Search control. */
+.studyTopbar{position:relative!important}
+#saiNotifBell{position:absolute!important;right:60px!important;top:50%!important;transform:translateY(-50%)!important;z-index:140!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;min-width:40px!important;min-height:40px!important;background:linear-gradient(135deg,#fff,#f4f1ff)!important;border:1px solid #d9d4ff!important;border-radius:13px!important;color:#5145ce!important;box-shadow:0 6px 18px #5145ce25!important}
+@media(max-width:600px){#saiNotifBell{right:52px!important;min-width:36px!important;min-height:36px!important;padding:6px!important}}
+</style>
 </head>
 
 <body>
@@ -1440,24 +1457,7 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function pairs(html){
   if(!html||/Notes aa rahe hain/.test(html))return[];
-  const d=new DOMParser().parseFromString('<body>'+html+'<style id="studyai-visual-and-header-fixes">
-.heroHome{position:relative;isolation:isolate;overflow:hidden}
-.heroHome>.top,.heroHome>.heroActions{position:relative;z-index:2}
-.heroHome>.top>div:first-child{max-width:min(72%,680px)}
-.heroStudyVisual{position:absolute;right:24px;top:8px;width:min(31%,285px);height:190px;z-index:1;pointer-events:none;opacity:.96;filter:drop-shadow(0 14px 22px #17104a22)}
-.heroStudyVisual svg{width:100%;height:100%;display:block}
-@media(max-width:900px){.heroHome>.top>div:first-child{max-width:72%}.heroStudyVisual{right:10px;top:26px;width:30%;height:150px;opacity:.88}}
-@media(max-width:600px){.heroHome>.top>div:first-child{max-width:100%;padding-right:0}.heroStudyVisual{position:relative;top:auto;right:auto;width:170px;height:118px;margin:4px 0 -2px auto;opacity:.95}.heroHome .heroActions{position:relative;z-index:2}}
-@media(max-width:390px){.heroStudyVisual{width:140px;height:98px}}
-/* Keep the More Pages control clear of the StudyAI brand in the open drawer. */
-.mpMenuLabel{left:170px!important}
-@media(max-width:380px){.mpMenuLabel{left:160px!important;padding:0 7px;font-size:9px}}
-/* Notification bell sits beside, not underneath, the fixed Search control. */
-.studyTopbar{position:relative!important}
-#saiNotifBell{position:absolute!important;right:60px!important;top:50%!important;transform:translateY(-50%)!important;z-index:140!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;min-width:40px!important;min-height:40px!important;background:linear-gradient(135deg,#fff,#f4f1ff)!important;border:1px solid #d9d4ff!important;border-radius:13px!important;color:#5145ce!important;box-shadow:0 6px 18px #5145ce25!important}
-@media(max-width:600px){#saiNotifBell{right:52px!important;min-width:36px!important;min-height:36px!important;padding:6px!important}}
-</style>
-</body>','text/html'),out=[];
+  const d=new DOMParser().parseFromString('<body>'+html+'</body>','text/html'),out=[];
   d.querySelectorAll('li').forEach(li=>{
     const b=li.firstElementChild;if(!b||b.tagName!=='B')return;
     const t=b.textContent.replace(/[\s:：=\-–]+$/,'').trim(),r=li.textContent.slice(b.textContent.length).replace(/^[\s:：=\-–]+/,'').replace(/\s+/g,' ').trim();
