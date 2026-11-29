@@ -79,17 +79,35 @@
     @media (max-width: 900px) {
       .card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     }
+    /* Restore lively dashboard motion on touch devices too. */
     @media (hover: none), (pointer: coarse) {
-      /* Keep the colourful look, but avoid repaint-heavy infinite effects on touch devices. */
-      .heroHome { animation-duration: 24s !important; }
-      .heroHome::before { animation: none !important; }
-      .progress span { animation: none !important; }
-      .floatTutor { animation-duration: 7s !important; }
-      .floatTutor::after { animation: none !important; }
-      .aiOrb { animation: none !important; filter: none !important; }
-      .tutorHead { animation-duration: 18s !important; }
-      #community .scProfileHero { animation: none !important; }
-      #community .scProfileHero::after { animation: none !important; }
+      .heroHome { animation-duration: 8s !important; }
+      .heroHome::before { animation: inherit !important; animation-duration: 5s !important; }
+      .progress span { animation-duration: 2.4s !important; }
+      .floatTutor { animation-duration: 3.2s !important; }
+      .floatTutor::after { animation: inherit !important; animation-duration: 4s !important; }
+      .aiOrb { animation-duration: 3s !important; }
+      .tutorHead { animation-duration: 8s !important; }
+      #community .scProfileHero { animation-duration: 8s !important; }
+      #community .scProfileHero::after { animation-duration: 5s !important; }
+    }
+    /* Bright, quick blue–pink accent motion without covering controls. */
+    .heroHome { background-size: 220% 220%; }
+    .heroActions .saiInstallEntry {
+      min-width: 168px !important;
+      min-height: 46px !important;
+      padding: 11px 20px !important;
+      font-size: 13px !important;
+      border: 1px solid rgba(255,255,255,.78) !important;
+      box-shadow: 0 0 0 2px rgba(99,91,255,.14), 0 9px 26px rgba(99,91,255,.34), 0 0 20px rgba(255,79,163,.24) !important;
+      animation: saiInstallButtonFlow 2.2s ease-in-out infinite, saiInstallGlow 1.8s ease-in-out infinite alternate !important;
+    }
+    @keyframes saiInstallGlow {
+      from { filter: drop-shadow(0 0 2px rgba(79,124,255,.55)); }
+      to { filter: drop-shadow(0 0 9px rgba(255,79,163,.8)); }
+    }
+    @media (max-width: 600px) {
+      .heroActions .saiInstallEntry { min-width: 158px !important; min-height: 44px !important; padding: 10px 15px !important; font-size: 12px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
