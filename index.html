@@ -1757,13 +1757,13 @@ window.PLACEHOLDER_NOTE = PLACEHOLDER_NOTE;
         <h2>Support via UPI</h2>
         <p class="donMuted">Start a UPI payment using the button below. Your payment app will show the recipient details—check them carefully before confirming any payment.</p>
         <div class="donUpiCard">
-          <div class="donUpiTop"><div class="donUpiMark"><span class="donUpiLogo">₹</span><span>UPI payment</span></div><span class="donSoon" id="donStatus">UPI ready</span></div>
-          <div class="donUpiValue" id="donUpiValue">9250686173@upi</div>
+          <div class="donUpiTop"><div class="donUpiMark"><span class="donUpiLogo">₹</span><span>UPI payment</span></div><span class="donSoon" id="donStatus">Not available</span></div>
+          <div class="donUpiValue" id="donUpiValue"></div>
           <div class="donPayActions">
             <button class="donPayBtn" id="donPayBtn" type="button" disabled>♡ &nbsp; Donate with UPI</button>
             
           </div>
-          <p class="donPayHelp" id="donPayHelp">Donate with UPI dabane par payment app kholne ki koshish hogi. Payment app mein recipient ka naam aur details verify karke hi payment confirm karein.</p>
+          <p class="donPayHelp" id="donPayHelp">UPI donations are temporarily unavailable.</p>
           <div class="donSecure"><span>🔐</span><span>Payment will happen in your own UPI app. Never share your UPI PIN or OTP with anyone. Verify the recipient details in your app before paying.</span></div>
         </div>
         <div class="donFaq">
@@ -4396,7 +4396,7 @@ hub();
 
 <script id="studyai-donation-setup">
 (function(){
-  const STUDYAI_DONATION_UPI = "9250686173@upi";
+  const STUDYAI_DONATION_UPI = "";
   const value = document.getElementById("donUpiValue");
   const button = document.getElementById("donPayBtn");
   const copyButton = null;
